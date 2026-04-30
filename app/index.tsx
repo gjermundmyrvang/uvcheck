@@ -1,4 +1,5 @@
 import { useLocation } from "@/LocationProvider";
+import { useTheme } from "@/ThemeProvider";
 import { Coord, UV } from "@/types";
 import {
   fetchData,
@@ -17,6 +18,7 @@ import {
 import PagerView from "react-native-pager-view";
 
 export default function Index() {
+  const theme = useTheme();
   const { location, loading, place } = useLocation();
   const [coords, setCoords] = useState<Coord | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -64,47 +66,49 @@ export default function Index() {
   }
 
   return (
-    <ScrollView
-      style={{ flex: 1 }}
-      contentContainerStyle={{
-        flexGrow: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-      contentInsetAdjustmentBehavior="automatic"
-    >
-      {loadingUv ? (
-        <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
-          <Text>Loading UV Data</Text>
-          <ActivityIndicator size={"small"} />
-        </View>
-      ) : (
-        <PagerView
-          style={{ width: "100%", height: 400 }}
-          onPageSelected={(p) => setCurrentPage(p.nativeEvent.position)}
-        >
-          <UVCard
-            key={1}
-            place={place}
-            date={uvData?.currentDate}
-            uvValue={uvData?.current}
-            label="current uv index"
-            currentPage={currentPage}
-          />
-          <UVCard
-            key={2}
-            place={place}
-            date={uvData?.peakTime}
-            uvValue={uvData?.peak}
-            label="peak uv index"
-            currentPage={currentPage}
-          />
-        </PagerView>
-      )}
-    </ScrollView>
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+        contentInsetAdjustmentBehavior="automatic"
+      >
+        {loadingUv ? (
+          <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
+            <Text>Loading UV Data</Text>
+            <ActivityIndicator size={"small"} />
+          </View>
+        ) : (
+          <PagerView
+            style={{ width: "100%", height: 400 }}
+            onPageSelected={(p) => setCurrentPage(p.nativeEvent.position)}
+          >
+            <UVCard
+              key={1}
+              place={place}
+              date={uvData?.currentDate}
+              uvValue={uvData?.current}
+              label="current uv index"
+              currentPage={currentPage}
+            />
+            <UVCard
+              key={2}
+              place={place}
+              date={uvData?.peakTime}
+              uvValue={uvData?.peak}
+              label="peak uv index"
+              currentPage={currentPage}
+            />
+          </PagerView>
+        )}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -117,6 +121,7 @@ interface UVCardProps {
 }
 
 const UVCard = ({ place, date, uvValue, label, currentPage }: UVCardProps) => {
+  const theme = useTheme();
   return (
     <View
       style={{
@@ -130,7 +135,7 @@ const UVCard = ({ place, date, uvValue, label, currentPage }: UVCardProps) => {
         <Text
           style={{
             fontSize: 12,
-            color: "#888",
+            color: theme.accent,
             letterSpacing: 2,
             textTransform: "uppercase",
           }}
@@ -141,20 +146,27 @@ const UVCard = ({ place, date, uvValue, label, currentPage }: UVCardProps) => {
       <Text
         style={{
           fontSize: 14,
-          color: "#888",
+          color: theme.accent,
           letterSpacing: 2,
           textTransform: "uppercase",
         }}
       >
         {date ? formatDate(date) : "—"}
       </Text>
-      <Text style={{ fontSize: 80, fontWeight: "bold", lineHeight: 88 }}>
+      <Text
+        style={{
+          fontSize: 80,
+          fontWeight: "bold",
+          lineHeight: 88,
+          color: theme.title,
+        }}
+      >
         {uvValue ?? "—"}
       </Text>
       <Text
         style={{
           fontSize: 14,
-          color: "#888",
+          color: theme.accent,
           letterSpacing: 2,
           textTransform: "uppercase",
         }}
@@ -176,7 +188,7 @@ const UVCard = ({ place, date, uvValue, label, currentPage }: UVCardProps) => {
               width: currentPage === i ? 40 : 8,
               height: 6,
               borderRadius: 3,
-              backgroundColor: currentPage === i ? "#000" : "#ccc",
+              backgroundColor: currentPage === i ? "#ff5900" : theme.accent,
             }}
           />
         ))}
