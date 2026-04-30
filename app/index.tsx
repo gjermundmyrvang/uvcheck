@@ -66,7 +66,13 @@ export default function Index() {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.background }}>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: theme.background,
+        position: "relative",
+      }}
+    >
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{
@@ -94,20 +100,40 @@ export default function Index() {
               place={place}
               date={uvData?.currentDate}
               uvValue={uvData?.current}
-              label="current uv index"
+              label="Latest uv index"
               currentPage={currentPage}
             />
             <UVCard
               key={2}
               place={place}
+              date={uvData?.todayPeakTime}
+              uvValue={uvData?.todayPeak}
+              label="Today's Peak (remaining day)"
+              currentPage={currentPage}
+            />
+            <UVCard
+              key={3}
+              place={place}
               date={uvData?.peakTime}
               uvValue={uvData?.peak}
-              label="peak uv index"
+              label="Next 10-Day Peak"
               currentPage={currentPage}
             />
           </PagerView>
         )}
       </ScrollView>
+      <Text
+        style={{
+          fontSize: 10,
+          color: theme.title,
+          position: "absolute",
+          bottom: 50,
+          alignSelf: "center",
+          opacity: 0.3,
+        }}
+      >
+        pull to refresh
+      </Text>
     </View>
   );
 }
@@ -181,7 +207,7 @@ const UVCard = ({ place, date, uvValue, label, currentPage }: UVCardProps) => {
           marginTop: 12,
         }}
       >
-        {[0, 1].map((i) => (
+        {[0, 1, 2].map((i) => (
           <View
             key={i}
             style={{
