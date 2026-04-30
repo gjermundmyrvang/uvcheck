@@ -8,6 +8,8 @@ export type UV = {
   currentDate: Date;
   peak: number;
   peakTime: Date;
+  todayPeak: number;
+  todayPeakTime: Date;
 };
 
 type WeatherDetails = {
