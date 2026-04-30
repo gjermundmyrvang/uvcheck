@@ -12,7 +12,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.gjermundmyrvang.uvcheck",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "uvcheck uses your location to fetch real-time UV index data for your area, so you know when it's safe to go outside without sunscreen."
       },
       "icon": {
         "dark": "./assets/images/ios/icon-dark.png",
@@ -27,7 +28,8 @@
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
-      ]
+      ],
+      "package": "com.gjermundmyrvang.uvcheck"
     },
     "web": {
       "output": "static",
